@@ -1,31 +1,28 @@
 import { createClient } from '@/lib/supabase-server'
 import { redirect } from 'next/navigation'
-import { logoutAction } from '@/actions/auth'
+import Sidebar from '@/components/Sidebar'
+import Topbar from '@/components/Topbar'
 
 export default async function AppLayout({ children }) {
   const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
+  const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
 
+  const { data: admin } = await supabase
+    .from('admins')
+    .select('admin_name, role')
+    .eq('user_id', user.id)
+    .single()
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="bg-gray-900 text-white px-6 py-4 flex justify-between items-center">
-        <span className="font-bold text-lg">🏠 Hostel MS</span>
-
-        <div className="flex items-center gap-4">
-          <span className="text-sm text-gray-300">{user.email}</span>
-          <form action={logoutAction}>
-            <button className="text-sm bg-gray-700 px-3 py-1 rounded hover:bg-gray-600 transition">
-              Logout
-            </button>
-          </form>
-        </div>
-      </nav>
-
-      <main className="max-w-6xl mx-auto p-6">{children}</main>
+    <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50">
+      <Sidebar />
+      <div className="flex-1 flex flex-col">
+        <Topbar admin={admin} />
+        <main className="p-6 lg:p-8 flex-1 max-w-[1400px] w-full mx-auto">
+          {children}
+        </main>
+      </div>
     </div>
   )
 }
