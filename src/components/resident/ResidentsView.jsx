@@ -3,16 +3,14 @@
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import ResidentsTable from '@/components/resident/ResidentsTable'
-import ResidentsGrid from '@/components/resident/ResidentsGrid'
+import LiquidGlass from '../../components/global/LiquidGlass'
 
 export default function ResidentsView({ residents }) {
-  const [view, setView] = useState('table')
   const [q, setQ] = useState('')
-  const [status, setStatus] = useState('all')   // all | paid | due
+  const [status, setStatus] = useState('all')
   const [room, setRoom] = useState('all')
   const [course, setCourse] = useState('all')
 
-  // Build unique filter options from data
   const rooms = useMemo(
     () =>
       [...new Set(residents.map((r) => r['Room']).filter((v) => v != null))]
@@ -53,21 +51,20 @@ export default function ResidentsView({ residents }) {
 
   return (
     <div>
-      {/* Toolbar: search + filters on the left, view toggle + Add on the right.
-          flex-wrap keeps everything visible on small screens. */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
-        {/* Left: search + filters */}
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-5">
+        
+        {/* Glass Filter Bar */}
+        <LiquidGlass className="p-2.5 flex flex-wrap items-center gap-2 !rounded-2xl" radius="16px">
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="🔍 Search name or PRN…"
-            className="border rounded-lg px-4 py-2 w-full sm:w-64"
+            className="bg-white/70 border border-white/80 rounded-xl px-4 py-2 w-full sm:w-56 text-sm outline-none focus:ring-2 focus:ring-indigo-400/50 transition"
           />
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="border rounded-lg px-3 py-2 text-sm bg-white"
+            className="bg-white/70 border border-white/80 rounded-xl px-3 py-2 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-indigo-400/50 transition"
           >
             <option value="all">All status</option>
             <option value="paid">Paid</option>
@@ -76,7 +73,7 @@ export default function ResidentsView({ residents }) {
           <select
             value={room}
             onChange={(e) => setRoom(e.target.value)}
-            className="border rounded-lg px-3 py-2 text-sm bg-white"
+            className="bg-white/70 border border-white/80 rounded-xl px-3 py-2 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-indigo-400/50 transition"
           >
             <option value="all">All rooms</option>
             {rooms.map((rm) => (
@@ -88,7 +85,7 @@ export default function ResidentsView({ residents }) {
           <select
             value={course}
             onChange={(e) => setCourse(e.target.value)}
-            className="border rounded-lg px-3 py-2 text-sm bg-white"
+            className="bg-white/70 border border-white/80 rounded-xl px-3 py-2 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-indigo-400/50 transition"
           >
             <option value="all">All courses</option>
             {courses.map((c) => (
@@ -100,53 +97,30 @@ export default function ResidentsView({ residents }) {
           {hasFilters && (
             <button
               onClick={clearFilters}
-              className="text-sm text-indigo-600 hover:underline px-2"
+              className="text-sm font-medium text-indigo-600 hover:text-indigo-800 bg-white/60 hover:bg-white/90 border border-white/80 px-3 py-2 rounded-xl transition"
             >
               Clear
             </button>
           )}
-        </div>
+        </LiquidGlass>
 
-        {/* Right: view toggle + Add button — never hidden */}
+        {/* Glass Add Resident Button */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="inline-flex rounded-xl border border-gray-200 bg-white p-1">
-            <button
-              onClick={() => setView('table')}
-              className={`px-3 py-1.5 text-sm rounded-lg transition ${
-                view === 'table'
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-gray-600 hover:bg-gray-50'
-              }`}
+          <LiquidGlass className="!rounded-xl" radius="12px">
+            <Link
+              href="/residents/new"
+              className="flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-indigo-700 hover:text-indigo-900 transition-colors"
             >
-              ▦ Table
-            </button>
-            <button
-              onClick={() => setView('grid')}
-              className={`px-3 py-1.5 text-sm rounded-lg transition ${
-                view === 'grid'
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-gray-600 hover:bg-gray-50'
-              }`}
-            >
-              ⊞ Grid
-            </button>
-          </div>
-          <Link
-            href="/residents/new"
-            className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm whitespace-nowrap"
-          >
-            ➕ Add Resident
-          </Link>
+              <span>➕</span>
+              <span>Add Resident</span>
+            </Link>
+          </LiquidGlass>
         </div>
       </div>
 
-      {view === 'table' ? (
-        <ResidentsTable residents={filtered} />
-      ) : (
-        <ResidentsGrid residents={filtered} />
-      )}
+      <ResidentsTable residents={filtered} />
 
-      <p className="mt-2 text-xs text-gray-500">
+      <p className="mt-3 text-xs text-gray-500">
         Showing {filtered.length} of {residents.length} resident
         {residents.length !== 1 ? 's' : ''}
       </p>

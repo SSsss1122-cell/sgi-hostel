@@ -15,9 +15,9 @@ export default async function AppLayout({ children }) {
     .single()
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50">
+    <div className="flex min-h-screen bg-white">
       <Sidebar />
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col bg-white">
         <Topbar admin={admin} />
         <main className="p-6 lg:p-8 flex-1 max-w-[1400px] w-full mx-auto">
           {children}
