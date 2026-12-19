@@ -1,8 +1,20 @@
 import { createClient } from '@/lib/supabase-server'
 import Link from 'next/link'
-import DashboardCharts from '../../components/DashboardCharts'
+import dynamic from 'next/dynamic'
 import LiquidGlass from '../../components/global/LiquidGlass'
 import CountUp from '../../components/global/CountUp'
+
+const DashboardCharts = dynamic(
+  () => import('../../components/DashboardCharts'),
+  {
+    loading: () => (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="h-80 bg-gray-200/60 rounded-2xl animate-pulse" />
+        <div className="h-80 bg-gray-200/60 rounded-2xl animate-pulse" />
+      </div>
+    ),
+  }
+)
 
 const formatINR = (n) =>
   new Intl.NumberFormat('en-IN', {
