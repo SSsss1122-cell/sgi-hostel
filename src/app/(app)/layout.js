@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase-server'
 import { redirect } from 'next/navigation'
-import Sidebar from '@/components/Sidebar'
+import Sidebar from '@/components/side-bar-effects/Sidebar'
 import Topbar from '@/components/Topbar'
 
 export default async function AppLayout({ children }) {

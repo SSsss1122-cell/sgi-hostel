@@ -2,7 +2,7 @@
 
 import { createClient } from '@/lib/supabase-server'
 import { notFound } from 'next/navigation'
-import ResidentForm from '@/components/ResidentForm'
+import ResidentForm from '@/components/resident/ResidentForm'
 import { updateResident } from '@/actions/residents'
 import Link from 'next/link'
 

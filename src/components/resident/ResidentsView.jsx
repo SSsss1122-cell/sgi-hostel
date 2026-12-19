@@ -2,8 +2,8 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
-import ResidentsTable from '@/components/ResidentsTable'
-import ResidentsGrid from '@/components/ResidentsGrid'
+import ResidentsTable from '@/components/resident/ResidentsTable'
+import ResidentsGrid from '@/components/resident/ResidentsGrid'
 
 export default function ResidentsView({ residents }) {
   const [view, setView] = useState('table')

@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase-server'
-import ResidentsView from '../../../components/ResidentsView'
+import ResidentsView from '../../../components/resident/ResidentsView'
 
 export default async function ResidentsPage() {
   const supabase = await createClient()

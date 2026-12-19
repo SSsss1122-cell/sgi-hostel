@@ -1,4 +1,4 @@
-import ResidentForm from '@/components/ResidentForm'
+import ResidentForm from '@/components/resident/ResidentForm'
 import { createResident } from '@/actions/residents'
 import Link from 'next/link'
 
