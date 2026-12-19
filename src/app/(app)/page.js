@@ -18,9 +18,8 @@ function StatCard({ label, value, icon, gradient, isNumber = false, prefix = '',
         <span className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${gradient} text-2xl mb-4 shadow-sm`}>
           {icon}
         </span>
-        <p className="text-sm text-gray-600 font-medium">{label}</p>
-
-        <p className="text-3xl font-bold mt-1 text-gray-900">
+        <p className="label">{label}</p>
+        <p className="stat-number mt-1">
           {isNumber ? (
             <>
               {prefix}
@@ -72,48 +71,21 @@ export default async function Dashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-600 mt-1">Overview of your hostel operations</p>
+        <h1 className="page-title">Dashboard</h1>
+        <p className="body-small mt-1">Overview of your hostel operations</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <StatCard
-          label="Total Residents"
-          value={total}
-          icon="👥"
-          gradient="bg-blue-100 text-blue-600"
-          isNumber
-        />
-        <StatCard
-          label="Expected Revenue"
-          value={expected}
-          icon="💰"
-          gradient="bg-purple-100 text-purple-600"
-          isNumber
-          prefix="₹"
-        />
-        <StatCard
-          label="Collected"
-          value={paid}
-          icon="✅"
-          gradient="bg-green-100 text-green-600"
-          isNumber
-          prefix="₹"
-        />
-        <StatCard
-          label="Outstanding"
-          value={due}
-          icon="⚠️"
-          gradient="bg-red-100 text-red-600"
-          isNumber
-          prefix="₹"
-        />
+        <StatCard label="Total Residents" value={total} icon="👥" gradient="bg-blue-100 text-blue-600" isNumber />
+        <StatCard label="Expected Revenue" value={expected} icon="💰" gradient="bg-purple-100 text-purple-600" isNumber prefix="₹" />
+        <StatCard label="Collected" value={paid} icon="✅" gradient="bg-green-100 text-green-600" isNumber prefix="₹" />
+        <StatCard label="Outstanding" value={due} icon="⚠️" gradient="bg-red-100 text-red-600" isNumber prefix="₹" />
       </div>
 
       <LiquidGlass className="p-6">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="font-semibold text-gray-900">Collection Rate</h2>
-          <span className="text-2xl font-bold text-indigo-600">
+          <h2 className="section-title">Collection Rate</h2>
+          <span className="stat-number text-indigo-600">
             <CountUp from={0} to={collectionRate} duration={1.2} suffix="%" />
           </span>
         </div>
@@ -123,8 +95,8 @@ export default async function Dashboard() {
             style={{ width: `${collectionRate}%` }}
           />
         </div>
-        <p className="text-xs text-gray-600 mt-3">
-          {formatINR(paid)} collected out of {formatINR(expected)} expected
+        <p className="body-small mt-3">
+          <span className="money">{formatINR(paid)}</span> collected out of <span className="money">{formatINR(expected)}</span> expected
         </p>
       </LiquidGlass>
 
@@ -134,16 +106,16 @@ export default async function Dashboard() {
         <LiquidGlass className="p-6">
           <Link href="/residents" className="block">
             <div className="text-3xl mb-3">🧑‍🎓</div>
-            <h2 className="font-semibold text-lg text-gray-900">Manage Residents</h2>
-            <p className="text-sm text-gray-600 mt-1">Add, edit, or remove records →</p>
+            <h2 className="section-title">Manage Residents</h2>
+            <p className="body-small mt-1">Add, edit, or remove records →</p>
           </Link>
         </LiquidGlass>
 
         <LiquidGlass className="p-6">
           <Link href="/residents/new" className="block">
             <div className="text-3xl mb-3">➕</div>
-            <h2 className="font-semibold text-lg text-gray-900">Add New Resident</h2>
-            <p className="text-sm text-gray-600 mt-1">Onboard a new student →</p>
+            <h2 className="section-title">Add New Resident</h2>
+            <p className="body-small mt-1">Onboard a new student →</p>
           </Link>
         </LiquidGlass>
       </div>

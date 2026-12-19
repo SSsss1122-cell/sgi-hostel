@@ -36,14 +36,13 @@ export default async function EditResidentPage({ params }) {
 
   return (
     <div className="space-y-6">
-      {/* Glass Header — buttons NOT inside nested LiquidGlass */}
       <LiquidGlass className="p-4" radius="18px">
         <div className="relative z-20 flex justify-between items-center">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Edit Resident</h1>
-            <p className="text-xs text-gray-600 mt-0.5">
+            <h1 className="page-title">Edit Resident</h1>
+            <p className="body-small mt-0.5">
               Updating details for{' '}
-              <span className="font-semibold text-gray-800">
+              <span className="font-heading font-semibold text-gray-800">
                 {resident['Resident Name']}
               </span>
             </p>
@@ -52,13 +51,13 @@ export default async function EditResidentPage({ params }) {
           <div className="flex gap-2 items-center">
             <Link
               href="/residents"
-              className="text-sm text-gray-700 hover:text-indigo-700 px-3.5 py-2 rounded-xl bg-white/80 border border-gray-200 hover:bg-white font-medium transition-colors shadow-sm"
+              className="btn-text text-gray-700 hover:text-indigo-700 px-3.5 py-2 rounded-xl bg-white/80 border border-gray-200 hover:bg-white transition-colors shadow-sm"
             >
               ← Back to List
             </Link>
             <Link
               href={`/residents/${resident.id}`}
-              className="text-sm text-indigo-700 hover:text-indigo-900 px-3.5 py-2 rounded-xl bg-white/80 border border-gray-200 hover:bg-white font-medium transition-colors shadow-sm"
+              className="btn-text text-indigo-700 hover:text-indigo-900 px-3.5 py-2 rounded-xl bg-white/80 border border-gray-200 hover:bg-white transition-colors shadow-sm"
             >
               View Details
             </Link>
@@ -66,7 +65,6 @@ export default async function EditResidentPage({ params }) {
         </div>
       </LiquidGlass>
 
-      {/* Form inside glass — inner content has relative z-10 */}
       <LiquidGlass className="p-2" radius="22px">
         <div className="relative z-10 bg-white/80 rounded-2xl p-6">
           <ResidentForm action={updateAction} initialData={initialData} />

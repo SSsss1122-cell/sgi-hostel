@@ -15,12 +15,12 @@ const formatINR = (n) =>
 function StatusBadge({ due }) {
   if (!due)
     return (
-      <span className="px-2 py-1 rounded-full text-xs bg-green-100 text-green-700">
+      <span className="badge-text px-2 py-1 rounded-full bg-green-100 text-green-700">
         Paid
       </span>
     )
   return (
-    <span className="px-2 py-1 rounded-full text-xs bg-red-100 text-red-700">
+    <span className="badge-text px-2 py-1 rounded-full bg-red-100 text-red-700">
       Due
     </span>
   )
@@ -37,7 +37,7 @@ function DeleteButton({ id }) {
     <button
       onClick={handle}
       disabled={pending}
-      className="text-red-600 hover:underline text-xs disabled:opacity-50"
+      className="btn-text text-red-600 hover:underline text-xs disabled:opacity-50"
     >
       {pending ? '…' : 'Delete'}
     </button>
@@ -46,7 +46,7 @@ function DeleteButton({ id }) {
 
 export default function ResidentsTable({ residents }) {
   if (residents.length === 0) {
-    return <p className="text-center py-10 text-gray-400">No residents found.</p>
+    return <p className="body-small text-center py-10">No residents found.</p>
   }
 
   return (
@@ -66,61 +66,48 @@ export default function ResidentsTable({ residents }) {
         const due = r['Due amount'] || 0
         return (
           <div className="w-full grid grid-cols-2 md:grid-cols-12 gap-4 items-center py-1">
-            {/* Name + PRN */}
             <div className="md:col-span-3 min-w-0">
               <Link
                 href={`/residents/${r.id}`}
                 onClick={(e) => e.stopPropagation()}
-                className="font-semibold text-indigo-600 hover:underline truncate block text-base"
+                className="font-heading font-semibold text-indigo-600 hover:underline truncate block text-base"
               >
                 {r['Resident Name'] || 'Unnamed'}
               </Link>
-              <p className="text-xs text-gray-500 truncate mt-1">
+              <p className="meta-mono truncate mt-1">
                 {r['PRN/Mobile  Number'] || '—'}
               </p>
             </div>
 
-            {/* Room */}
-            <div className="md:col-span-1 text-sm text-gray-700">
-              <span className="md:hidden text-gray-500 text-xs">Room: </span>
+            <div className="md:col-span-1 table-cell">
+              <span className="md:hidden label">Room: </span>
               {r.Room ?? '—'}
             </div>
 
-            {/* Course */}
-            <div className="md:col-span-2 text-sm text-gray-700 truncate">
-              <span className="md:hidden text-gray-500 text-xs">Course: </span>
+            <div className="md:col-span-2 table-cell truncate">
+              <span className="md:hidden label">Course: </span>
               {r['Course'] || '—'}
             </div>
 
-            {/* Total */}
-            <div className="md:col-span-2 text-sm text-gray-700">
-              <span className="md:hidden text-gray-500 text-xs">Total: </span>
+            <div className="md:col-span-2 money text-gray-700">
+              <span className="md:hidden label">Total: </span>
               {formatINR(r['Total Amount'])}
             </div>
 
-            {/* Due */}
-            <div
-              className={`md:col-span-2 text-sm font-semibold ${
-                due > 0 ? 'text-red-600' : 'text-green-600'
-              }`}
-            >
-              <span className="md:hidden text-gray-500 text-xs font-normal">
-                Due:{' '}
-              </span>
+            <div className={`md:col-span-2 money ${due > 0 ? 'text-red-600' : 'text-green-600'}`}>
+              <span className="md:hidden label">Due: </span>
               {formatINR(due)}
             </div>
 
-            {/* Status */}
             <div className="md:col-span-1">
               <StatusBadge due={due} />
             </div>
 
-            {/* Actions */}
             <div className="md:col-span-1 flex gap-3 md:justify-end">
               <Link
                 href={`/residents/${r.id}/edit`}
                 onClick={(e) => e.stopPropagation()}
-                className="text-blue-600 hover:underline text-xs"
+                className="btn-text text-blue-600 hover:underline text-xs"
               >
                 Edit
               </Link>

@@ -37,66 +37,61 @@ export default async function ResidentDetailPage({ params }) {
 
   return (
     <div className="max-w-3xl space-y-5">
-      {/* Glass Header */}
-      <LiquidGlass className="p-5 flex justify-between items-center" radius="20px">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">{r['Resident Name']}</h1>
-          <p className="text-xs text-gray-500 mt-0.5">Resident details & fee summary</p>
-        </div>
-        <div className="flex gap-2 items-center">
-          <LiquidGlass className="!rounded-xl" radius="10px">
+      <LiquidGlass className="p-5" radius="20px">
+        <div className="relative z-20 flex justify-between items-center">
+          <div>
+            <h1 className="page-title">{r['Resident Name']}</h1>
+            <p className="body-small mt-0.5">Resident details & fee summary</p>
+          </div>
+          <div className="flex gap-2 items-center">
             <Link
               href="/residents"
-              className="block text-sm text-gray-700 hover:text-indigo-700 px-3 py-2 font-medium transition-colors"
+              className="btn-text text-gray-700 hover:text-indigo-700 px-3.5 py-2 rounded-xl bg-white/80 border border-gray-200 hover:bg-white transition-colors shadow-sm"
             >
               ← Back
             </Link>
-          </LiquidGlass>
-          <LiquidGlass className="!rounded-xl" radius="10px">
             <Link
               href={`/residents/${r.id}/edit`}
-              className="block text-sm text-indigo-700 hover:text-indigo-900 px-4 py-2 font-semibold transition-colors"
+              className="btn-text text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-xl transition-colors shadow-sm"
             >
               ✏️ Edit
             </Link>
-          </LiquidGlass>
+          </div>
         </div>
       </LiquidGlass>
 
-      {/* 3 Glass KPI Cards (Total / Paid / Due) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <LiquidGlass className="p-4 group" radius="20px">
           <div className="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-purple-300/40 blur-2xl group-hover:opacity-80 transition" />
           <div className="relative z-10">
-            <p className="text-xs font-medium text-gray-600 uppercase tracking-wide">Total</p>
-            <p className="text-2xl font-bold text-purple-700 mt-1">{formatINR(r['Total Amount'])}</p>
+            <p className="label">Total</p>
+            <p className="stat-number text-purple-700 mt-1">{formatINR(r['Total Amount'])}</p>
           </div>
         </LiquidGlass>
 
         <LiquidGlass className="p-4 group" radius="20px">
           <div className="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-green-300/40 blur-2xl group-hover:opacity-80 transition" />
           <div className="relative z-10">
-            <p className="text-xs font-medium text-gray-600 uppercase tracking-wide">Paid</p>
-            <p className="text-2xl font-bold text-green-700 mt-1">{formatINR(paid)}</p>
+            <p className="label">Paid</p>
+            <p className="stat-number text-green-700 mt-1">{formatINR(paid)}</p>
           </div>
         </LiquidGlass>
 
         <LiquidGlass className="p-4 group" radius="20px">
           <div className="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-red-300/40 blur-2xl group-hover:opacity-80 transition" />
           <div className="relative z-10">
-            <p className="text-xs font-medium text-gray-600 uppercase tracking-wide">Due</p>
-            <p className="text-2xl font-bold text-red-700 mt-1">{formatINR(r['Due amount'])}</p>
+            <p className="label">Due</p>
+            <p className="stat-number text-red-700 mt-1">{formatINR(r['Due amount'])}</p>
           </div>
         </LiquidGlass>
       </div>
 
-      {/* Glass Details Card */}
       <LiquidGlass className="p-2" radius="22px">
-        <div className="bg-white/75 rounded-2xl divide-y divide-gray-200/70">
+        <div className="relative z-10 bg-white/75 rounded-2xl divide-y divide-gray-200/70">
           {rows.map(([k, v]) => (
             <div key={k} className="flex justify-between items-center px-5 py-3.5">
-              <span className="text-gray-600 text-sm">{k}</span>
-              <span className="font-semibold text-sm text-gray-900">{v ?? '—'}</span>
+              <span className="body-small">{k}</span>
+              <span className="table-cell font-semibold">{v ?? '—'}</span>
             </div>
           ))}
         </div>
