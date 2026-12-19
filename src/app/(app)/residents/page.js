@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase-server'
-import ResidentsTable from '@/components/ResidentsTable'
+import ResidentsView from '../../../components/ResidentsView'
 
 export default async function ResidentsPage() {
   const supabase = await createClient()
@@ -13,7 +13,7 @@ export default async function ResidentsPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold mb-6">Residents</h1>
-      <ResidentsTable residents={data || []} />
+      <ResidentsView residents={data || []} />
     </div>
   )
 }
