@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase-server'
 import Link from 'next/link'
-import DashboardCharts from '@/components/DashboardChats'
+import DashboardCharts from '../../components/DashboardCharts'
 
 const formatINR = (n) =>
   new Intl.NumberFormat('en-IN', {
@@ -103,14 +103,7 @@ export default async function Dashboard() {
           <p className="text-sm text-white/80 mt-1">Add, edit, or remove records →</p>
         </Link>
 
-        <Link
-          href="/analytics"
-          className="bg-gradient-to-br from-slate-50 to-indigo-50/50 rounded-2xl border border-gray-100 p-6 hover:border-indigo-200 transition"
-        >
-          <div className="text-3xl mb-3">📈</div>
-          <h2 className="font-semibold text-lg text-gray-800">Analytics</h2>
-          <p className="text-sm text-gray-500 mt-1">Full collection trends and reports →</p>
-        </Link>
+        
       </div>
     </div>
   )

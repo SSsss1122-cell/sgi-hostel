@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation'
 const links = [
   { href: '/', label: 'Dashboard', icon: '📊' },
   { href: '/residents', label: 'Residents', icon: '🧑‍🎓' },
-  { href: '/analytics', label: 'Analytics', icon: '📈' },
 ]
 
 export default function Sidebar() {
