@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase-server'
 import Link from 'next/link'
+import DashboardCharts from '@/components/DashboardChats'
 
 const formatINR = (n) =>
   new Intl.NumberFormat('en-IN', {
@@ -8,18 +9,14 @@ const formatINR = (n) =>
     maximumFractionDigits: 0,
   }).format(n || 0)
 
-function StatCard({ label, value, icon, gradient, delay = 0 }) {
+function StatCard({ label, value, icon, gradient }) {
   return (
-    <div
-      className={`relative overflow-hidden bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg transition-all duration-300 group`}
-    >
+    <div className="relative overflow-hidden bg-white rounded-2xl border border-gray-100 p-6 hover:shadow-lg transition-all duration-300 group">
       <div className={`absolute top-0 right-0 w-32 h-32 ${gradient} opacity-5 rounded-full blur-2xl group-hover:opacity-10 transition`} />
       <div className="relative">
-        <div className="flex items-center justify-between mb-4">
-          <span className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${gradient} text-2xl`}>
-            {icon}
-          </span>
-        </div>
+        <span className={`inline-flex items-center justify-center w-12 h-12 rounded-xl ${gradient} text-2xl mb-4`}>
+          {icon}
+        </span>
         <p className="text-sm text-gray-500 font-medium">{label}</p>
         <p className="text-3xl font-bold mt-1 text-gray-800">{value}</p>
       </div>
@@ -30,12 +27,36 @@ function StatCard({ label, value, icon, gradient, delay = 0 }) {
 export default async function Dashboard() {
   const supabase = await createClient()
   const { data: residents } = await supabase.from('Hostel new').select('*')
+  const rows = residents || []
 
-  const total = residents?.length || 0
-  const expected = residents?.reduce((s, r) => s + (r['Total Amount'] || 0), 0) || 0
-  const due = residents?.reduce((s, r) => s + (r['Due amount'] || 0), 0) || 0
+  const total = rows.length
+  const expected = rows.reduce((s, r) => s + (r['Total Amount'] || 0), 0)
+  const due = rows.reduce((s, r) => s + (r['Due amount'] || 0), 0)
   const paid = expected - due
   const collectionRate = expected > 0 ? Math.round((paid / expected) * 100) : 0
+
+  const paymentData = [
+    { name: 'Collected', value: paid },
+    { name: 'Outstanding', value: due },
+  ].filter((d) => d.value > 0)
+
+  // Room occupancy — "Room" is bigint
+  const roomCounts = {}
+  rows.forEach((r) => {
+    const room = r['Room']
+    if (room === null || room === undefined || room === '') return
+    const key = `Room ${room}`
+    roomCounts[key] = (roomCounts[key] || 0) + 1
+  })
+
+  const occupancyData = Object.entries(roomCounts)
+    .map(([room, count]) => ({ room, residents: count }))
+    .sort((a, b) => {
+      const na = parseInt(a.room.replace('Room ', ''), 10)
+      const nb = parseInt(b.room.replace('Room ', ''), 10)
+      return (na || 0) - (nb || 0)
+    })
+    .slice(0, 10)
 
   return (
     <div className="space-y-8">
@@ -51,40 +72,44 @@ export default async function Dashboard() {
         <StatCard label="Outstanding" value={formatINR(due)} icon="⚠️" gradient="bg-red-100 text-red-600" />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-gray-100 p-6">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="font-semibold text-gray-800">Collection Rate</h2>
-            <span className="text-2xl font-bold text-indigo-600">{collectionRate}%</span>
-          </div>
-          <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full transition-all duration-1000"
-              style={{ width: `${collectionRate}%` }}
-            />
-          </div>
-          <p className="text-xs text-gray-500 mt-3">
-            {formatINR(paid)} collected out of {formatINR(expected)} expected
-          </p>
+      <div className="bg-white rounded-2xl border border-gray-100 p-6">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="font-semibold text-gray-800">Collection Rate</h2>
+          <span className="text-2xl font-bold text-indigo-600">{collectionRate}%</span>
         </div>
+        <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+          <div
+            className="h-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full transition-all duration-1000"
+            style={{ width: `${collectionRate}%` }}
+          />
+        </div>
+        <p className="text-xs text-gray-500 mt-3">
+          {formatINR(paid)} collected out of {formatINR(expected)} expected
+        </p>
+      </div>
 
-        <Link href="/residents" className="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl p-6 text-white hover:shadow-xl hover:shadow-indigo-500/30 transition-all group">
+      <DashboardCharts
+        paymentData={paymentData}
+        occupancyData={occupancyData}
+      />
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <Link
+          href="/residents"
+          className="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl p-6 text-white hover:shadow-xl hover:shadow-indigo-500/30 transition-all group"
+        >
           <div className="text-3xl mb-3">🧑‍🎓</div>
           <h2 className="font-semibold text-lg">Manage Residents</h2>
           <p className="text-sm text-white/80 mt-1">Add, edit, or remove records →</p>
         </Link>
-      </div>
 
-      <div className="bg-gradient-to-br from-slate-50 to-indigo-50/50 rounded-2xl border border-gray-100 p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h2 className="font-semibold text-gray-800">📈 Analytics</h2>
-          <p className="text-sm text-gray-500 mt-1">See collection trends and room occupancy</p>
-        </div>
         <Link
           href="/analytics"
-          className="bg-white border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 px-5 py-2.5 rounded-xl text-sm font-medium text-gray-700 transition"
+          className="bg-gradient-to-br from-slate-50 to-indigo-50/50 rounded-2xl border border-gray-100 p-6 hover:border-indigo-200 transition"
         >
-          View Analytics →
+          <div className="text-3xl mb-3">📈</div>
+          <h2 className="font-semibold text-lg text-gray-800">Analytics</h2>
+          <p className="text-sm text-gray-500 mt-1">Full collection trends and reports →</p>
         </Link>
       </div>
     </div>
